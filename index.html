@@ -783,7 +783,7 @@
       event.preventDefault();
       if (!form.reportValidity()) return;
       const name = new FormData(form).get("name").toString().trim();
-      formMessage.textContent = `Thanks, ${name}! Your note is ready for FST Photography. This demo form doesn't send data.`;
+      formMessage.textContent = `Thanks, ${name}! Your note is ready for FST Photography`;
       form.reset();
     });
 
@@ -803,7 +803,7 @@
     document.querySelectorAll('a[href="#work"]').forEach(link => {
       link.addEventListener("click", () => {
         if (link.textContent.toLowerCase().includes("instagram")) {
-          toast.textContent = "Add your Instagram profile link before sharing the finished site.";
+          toast.textContent = "In Progress, Coming Soon...";
           toast.classList.add("show");
           window.clearTimeout(toastTimer);
           toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3200);
