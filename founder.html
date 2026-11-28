@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="Meet John H. Simon, founder of FST Photography, a Jacksonville-area community sports photography project.">
+  <title>Meet the Founder | FST Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f2ec;
+      --ink: #292923;
+      --muted: #77766d;
+      --olive: #69705a;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.locked { overflow: hidden; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+    img { display: block; width: 100%; max-width: 100%; }
+    .wrap { width: min(1200px, calc(100% - 88px)); margin-inline: auto; }
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      padding: 28px 0;
+      color: white;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--serif);
+      font-size: 21px;
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a, .nav-cta {
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .nav-links a { opacity: .84; transition: opacity .2s; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 0 15px;
+      border: 1px solid rgba(255,255,255,.7);
+    }
+    .menu-toggle { display: none; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--olive);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .founder-hero {
+      position: relative;
+      min-height: min(800px, 100svh);
+      overflow: hidden;
+      padding: 150px 0 78px;
+      background: radial-gradient(ellipse at 82% 35%, rgba(114,119,94,.42), transparent 43%), #303129;
+      color: white;
+    }
+    .founder-grid {
+      display: grid;
+      min-height: 570px;
+      grid-template-columns: 1.1fr .78fr;
+      align-items: center;
+      gap: 9%;
+    }
+    .founder-copy { max-width: 660px; }
+    .founder-hero .eyebrow { color: #e0d9c8; }
+    .founder-copy h1 {
+      margin: 0 0 25px;
+      font-family: var(--serif);
+      font-size: clamp(58px, 8vw, 102px);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+    .founder-copy h1 em { font-weight: 500; }
+    .founder-copy p:not(.eyebrow) { max-width: 590px; color: rgba(255,255,255,.84); font-size: 18px; line-height: 1.8; }
+    .founder-portrait { position: relative; width: min(100%, 410px); justify-self: end; margin: 0; }
+    .founder-portrait img { aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; }
+    .founder-portrait figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 14px;
+      color: rgba(255,255,255,.7);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .founder-portrait figcaption span:first-child { color: white; }
+    .story { padding: 112px 0; }
+    .story-grid { display: grid; grid-template-columns: .85fr 1fr; align-items: start; gap: 12%; }
+    .story h2 {
+      max-width: 490px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 62px);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .story h2 em { color: var(--olive); }
+    .story-copy p { color: var(--muted); font-size: 17px; line-height: 1.85; }
+    .story-copy p:last-child { margin-bottom: 0; }
+    .values { padding: 86px 0 105px; background: #e9e5dc; }
+    .values-heading { max-width: 720px; margin-bottom: 40px; }
+    .values-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .value-card { padding-top: 20px; border-top: 1px solid rgba(41,41,35,.25); }
+    .value-card h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 25px; font-weight: 500; }
+    .value-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .page-links { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      background: var(--olive);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #555b48; }
+    .button-outline { border-color: var(--ink); background: transparent; color: var(--ink); }
+    .button-outline:hover { background: var(--ink); color: white; }
+    .contact-callout { padding: 78px 0; background: #303129; color: white; text-align: center; }
+    .contact-callout .eyebrow { color: #e0d9c8; }
+    .contact-callout h2 { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(36px, 5vw, 54px); font-weight: 500; letter-spacing: -.05em; }
+    .contact-callout p:not(.eyebrow) { margin: 0 0 24px; color: rgba(255,255,255,.78); line-height: 1.7; }
+    .contact-callout .button-outline { border-color: rgba(255,255,255,.75); color: white; }
+    .contact-callout .button-outline:hover { background: white; color: var(--ink); }
+    .footer { padding: 28px 0; background: #292923; color: #efede7; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer .brand { font-size: 18px; }
+    .footer small { color: rgba(255,255,255,.65); font-size: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { display: inline-flex; min-height: 44px; align-items: center; color: rgba(255,255,255,.75); font-size: 16px; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .nav-links a, .nav-cta { font-size: 10px; }
+    }
+    @media (max-width: 760px) {
+      body { overflow-x: clip; }
+      .wrap { width: calc(100% - 42px); }
+      .site-header { padding: 20px 0; }
+      .brand { font-size: 19px; }
+      .menu-toggle {
+        position: relative;
+        z-index: 7;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-content: center;
+        gap: 5px;
+        border: 1px solid rgba(255,255,255,.65);
+        background: transparent;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 16px; height: 1px; background: white; transition: transform .2s; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        background: #292923;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s;
+      }
+      .nav-links.open { opacity: 1; pointer-events: auto; }
+      .nav-links a {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 14px;
+        font-family: var(--serif);
+        font-size: 26px;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .nav-links .nav-cta { min-height: 44px; padding: 0 20px; font-family: var(--sans); font-size: 12px; }
+      .founder-hero { min-height: 0; padding: 137px 0 67px; }
+      .founder-grid { min-height: 0; grid-template-columns: 1fr; gap: 36px; }
+      .founder-copy h1 { font-size: clamp(52px, 13vw, 78px); }
+      .founder-copy p:not(.eyebrow) { font-size: 17px; }
+      .founder-portrait { width: min(100%, 440px); justify-self: start; }
+      .story { padding: 78px 0; }
+      .story-grid { grid-template-columns: 1fr; gap: 26px; }
+      .story-copy p { font-size: 16px; }
+      .values { padding: 72px 0 82px; }
+      .values-grid { grid-template-columns: 1fr; gap: 24px; }
+      .contact-callout { padding: 66px 0; }
+      .footer-inner { flex-wrap: wrap; }
+      .footer small { order: 3; width: 100%; }
+    }
+    @media (max-width: 420px) {
+      .page-links { align-items: stretch; flex-direction: column; }
+      .page-links .button { width: 100%; }
+      .footer-links { width: 100%; gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="FST Photography home">
+        <span class="brand-mark">FST</span>
+        <span>FST Photography</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html#work">Game-day stories</a>
+        <a href="index.html#about">Our community</a>
+        <a href="photographers.html">Meet our photographers</a>
+        <a href="index.html#contact">Get involved</a>
+        <a class="nav-cta" href="index.html#contact">Bring FST to your game <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="founder-hero" id="home">
+      <div class="wrap founder-grid">
+        <div class="founder-copy">
+          <p class="eyebrow">Founder · FST Photography</p>
+          <h1>John H.<br><em>Simon.</em></h1>
+          <p>John H. Simon is the founder of FST Photography, a community-focused project celebrating high school football across Jacksonville and Northeast Florida.</p>
+          <p>His focus is the full game-day story: the athletes, coaches, bands, families, volunteers, and neighbors who bring people together. FST aims to preserve those moments with care and help local teams feel seen—on the field and all around it.</p>
+        </div>
+        <figure class="founder-portrait">
+          <img src="images/founder/john-h-simon.webp" alt="FST Photography founder John H. Simon" fetchpriority="high">
+          <figcaption><span>John H. Simon</span><span>Founder, FST Photography</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap story-grid">
+        <div>
+          <p class="eyebrow">A community in every frame</p>
+          <h2>More than the game. <em>All the people around it.</em></h2>
+        </div>
+        <div class="story-copy">
+          <p>Friday-night football is built from more than what happens on the field. It lives in the team huddle, the band in the stands, the families cheering, and the volunteers who make game day possible.</p>
+          <p>That’s the story FST Photography wants to tell: local sports through a community-first lens, with respect for the people and schools who welcome us in.</p>
+          <div class="page-links">
+            <a class="button" href="photographers.html">Meet the photographers <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="index.html#work">See game-day stories <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values">
+      <div class="wrap">
+        <div class="values-heading">
+          <p class="eyebrow">What matters to us</p>
+          <h2>Local stories, told with care.</h2>
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <h3>Show the whole story</h3>
+            <p>Celebrate the athletes and all the people who make each game part of community life.</p>
+          </article>
+          <article class="value-card">
+            <h3>Stay close to home</h3>
+            <p>Focus on Jacksonville and Northeast Florida teams, schools, and community projects.</p>
+          </article>
+          <article class="value-card">
+            <h3>Share with care</h3>
+            <p>Coordinate with schools and teams and follow their guidance on student photo permissions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-callout">
+      <div class="wrap">
+        <p class="eyebrow">For teams, schools, and neighbors</p>
+        <h2>Have a story for FST?</h2>
+        <p>Tell us about your next game, senior night, or community project.</p>
+        <a class="button" href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html#home"><span class="brand-mark">FST</span><span>FST Photography</span></a>
+      <small>© <span id="year"></span> FST Photography · Jacksonville, Florida</small>
+      <div class="footer-links">
+        <a href="photographers.html">Photographers</a>
+        <a href="index.html#work">Game-day stories</a>
+        <a href="index.html#contact">Get in touch</a>
+        <a href="index.html#home">Home ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      document.body.classList.remove("locked");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      navLinks.classList.toggle("open", !isOpen);
+      document.body.classList.toggle("locked", !isOpen);
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) closeMenu();
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

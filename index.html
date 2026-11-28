@@ -292,6 +292,7 @@
     .about-copy h2 em { color: var(--olive); }
     .about-copy p:not(.eyebrow) { color: var(--muted); font-size: 14px; line-height: 1.9; }
     .about-copy .text-link { margin-top: 15px; color: var(--olive); }
+    .about-copy .founder-link { display: flex; width: fit-content; margin-top: 12px; }
     .signature { margin-top: 25px; color: var(--olive); font-family: var(--serif); font-size: 27px; font-style: italic; }
 
     .contact { padding: 105px 0; background: #e9e5dc; }
@@ -382,6 +383,9 @@
     [data-reveal].visible { opacity: 1; transform: none; }
     @keyframes arrive { from { transform: scale(1.04); opacity: .7; } to { transform: scale(1); opacity: 1; } }
 
+    @media (min-width: 761px) and (max-width: 800px) {
+      .nav-links { gap: 30px; }
+    }
     @media (max-width: 760px) {
       body { overflow-x: clip; }
       .wrap { width: calc(100% - 42px); }
@@ -500,8 +504,9 @@
         <span></span><span></span>
       </button>
       <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
-        <a href="#work">Game-day stories</a>
+        <a href="founder.html">Meet the founder</a>
         <a href="#about">Our community</a>
+        <a href="photographers.html">Meet our photographers</a>
         <a href="#contact">Get involved</a>
         <a class="nav-cta" href="#contact">Bring FST to your game <span aria-hidden="true">↗</span></a>
       </nav>
@@ -607,6 +612,7 @@
           <p>FST Photography is a community project focused on high school football across Jacksonville and Northeast Florida. We want to capture the grit, pride, and connection that bring a team and its neighbors together.</p>
           <p>From players and coaches to bands, cheer squads, families, and volunteers, every part of game day deserves to be remembered. We coordinate with schools and teams and follow their guidance on student photo permissions before sharing images.</p>
           <a class="text-link" href="#contact">Tell us about your team <span aria-hidden="true">→</span></a>
+          <a class="text-link founder-link" href="founder.html">Meet the founder <span aria-hidden="true">→</span></a>
           <div class="signature" aria-label="FST Photography, Jacksonville, Florida">FST Photography · Jacksonville, FL</div>
         </div>
       </div>
@@ -657,6 +663,7 @@
       <a class="brand" href="#home"><span class="brand-mark">FST</span><span>FST Photography</span></a>
       <small>© <span id="year"></span> FST Photography · Jacksonville, Florida</small>
       <div class="footer-links">
+        <a href="photographers.html">Photographers</a>
         <a href="#work">Instagram ↗</a>
         <a href="mailto:hello@fstphotography.example">Email ↗</a>
         <a href="#home">Back to top ↑</a>

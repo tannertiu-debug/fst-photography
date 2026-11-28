@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="Meet the FST Photography team capturing Jacksonville-area football and community stories.">
+  <title>Meet Our Photographers | FST Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f2ec;
+      --ink: #292923;
+      --muted: #77766d;
+      --olive: #69705a;
+      --line: rgba(41, 41, 35, .18);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.locked { overflow: hidden; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+    img { display: block; width: 100%; max-width: 100%; }
+    .wrap { width: min(1200px, calc(100% - 88px)); margin-inline: auto; }
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      padding: 28px 0;
+      color: white;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--serif);
+      font-size: 21px;
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a, .nav-cta {
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .nav-links a { opacity: .84; transition: opacity .2s; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { opacity: 1; }
+    .nav-cta {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 0 15px;
+      border: 1px solid rgba(255,255,255,.7);
+    }
+    .menu-toggle { display: none; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--olive);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .page-hero {
+      position: relative;
+      display: flex;
+      min-height: min(610px, 88svh);
+      align-items: end;
+      overflow: hidden;
+      padding: 170px 0 82px;
+      background: radial-gradient(ellipse at 82% 36%, rgba(114,119,94,.48), transparent 44%), #303129;
+      color: white;
+    }
+    .page-hero::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(20,21,17,.36), transparent 75%);
+      content: "";
+    }
+    .page-hero-content { position: relative; z-index: 1; max-width: 840px; }
+    .page-hero .eyebrow { color: #e0d9c8; }
+    h1, h2, h3, p { margin-top: 0; }
+    .page-hero h1 {
+      margin: 0 0 23px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 8vw, 100px);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+    .page-hero-copy { max-width: 570px; margin: 0; color: rgba(255,255,255,.83); font-size: 18px; line-height: 1.75; }
+    .team { padding: 95px 0 120px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    .section-heading h2 {
+      max-width: 630px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+    .section-heading > p { max-width: 340px; margin: 0 0 5px; color: var(--muted); line-height: 1.7; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .team-card { min-width: 0; }
+    .portrait {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #ded8ce;
+    }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .portrait-asher img { object-position: center 35%; }
+    .portrait-jordan img { object-position: 36% center; }
+    .portrait-casey img { object-position: center 35%; }
+    .portrait-placeholder {
+      display: grid;
+      height: 100%;
+      place-items: center;
+      background: linear-gradient(145deg, #d8d3c8, #b8b6a8);
+      color: rgba(41,41,35,.75);
+      font-family: var(--serif);
+      font-size: clamp(68px, 9vw, 120px);
+      letter-spacing: -.08em;
+    }
+    .portrait-placeholder span {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+    }
+    .portrait-note {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding: 10px 12px;
+      background: rgba(245,242,236,.9);
+      color: var(--ink);
+      font-size: 12px;
+      text-align: center;
+    }
+    .team-meta { padding: 20px 2px 0; }
+    .team-meta h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 25px; font-weight: 500; letter-spacing: -.03em; }
+    .team-meta p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+    .team-note { margin: 52px 0 0; color: var(--muted); font-size: 16px; line-height: 1.7; text-align: center; }
+    .contact-callout { padding: 78px 0; background: #e9e5dc; text-align: center; }
+    .contact-callout h2 { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(36px, 5vw, 54px); font-weight: 500; letter-spacing: -.05em; }
+    .contact-callout p { margin: 0 0 24px; color: var(--muted); line-height: 1.7; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 21px;
+      background: var(--olive);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #555b48; }
+    .footer { padding: 28px 0; background: #292923; color: #efede7; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer .brand { font-size: 18px; }
+    .footer small { color: rgba(255,255,255,.65); font-size: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { display: inline-flex; min-height: 44px; align-items: center; color: rgba(255,255,255,.75); font-size: 16px; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .nav-links a, .nav-cta { font-size: 10px; }
+      .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+    }
+    @media (max-width: 760px) {
+      body { overflow-x: clip; }
+      .wrap { width: calc(100% - 42px); }
+      .site-header { padding: 20px 0; }
+      .brand { font-size: 19px; }
+      .menu-toggle {
+        position: relative;
+        z-index: 7;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-content: center;
+        gap: 5px;
+        border: 1px solid rgba(255,255,255,.65);
+        background: transparent;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 16px; height: 1px; background: white; transition: transform .2s; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+        background: #292923;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s;
+      }
+      .nav-links.open { opacity: 1; pointer-events: auto; }
+      .nav-links a {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 14px;
+        font-family: var(--serif);
+        font-size: 26px;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .nav-links .nav-cta { min-height: 44px; padding: 0 20px; font-family: var(--sans); font-size: 12px; }
+      .page-hero { min-height: 570px; min-height: min(690px, 88svh); padding: 150px 0 62px; }
+      .page-hero h1 { font-size: clamp(48px, 12vw, 78px); }
+      .page-hero-copy { font-size: 17px; }
+      .team { padding: 76px 0 86px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 16px; margin-bottom: 27px; }
+      .section-heading > p { font-size: 16px; }
+      .team-grid { gap: 26px 13px; }
+      .team-meta { padding-top: 14px; }
+      .team-meta h3 { font-size: 21px; }
+      .team-meta p { font-size: 16px; }
+      .team-note { margin-top: 36px; font-size: 16px; }
+      .contact-callout { padding: 65px 0; }
+      .footer-inner { flex-wrap: wrap; }
+      .footer small { order: 3; width: 100%; }
+    }
+    @media (max-width: 420px) {
+      .team-grid { grid-template-columns: 1fr; gap: 31px; }
+      .team-card { max-width: 420px; }
+      .portrait-placeholder { font-size: 120px; }
+      .footer-links { width: 100%; gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="FST Photography home">
+        <span class="brand-mark">FST</span>
+        <span>FST Photography</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html#work">Game-day stories</a>
+        <a href="index.html#about">Our community</a>
+        <a href="founder.html">Meet the founder</a>
+        <a href="index.html#contact">Get involved</a>
+        <a class="nav-cta" href="index.html#contact">Bring FST to your game <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" id="home">
+      <div class="wrap page-hero-content">
+        <p class="eyebrow">The people behind the lens · Jacksonville, Florida</p>
+        <h1>Meet our<br>photographers.</h1>
+        <p class="page-hero-copy">A small crew, a shared love for game day, and a lot of care for the teams and neighbors who make Jacksonville football special.</p>
+      </div>
+    </section>
+
+    <section class="team">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FST Photography · The crew</p>
+            <h2>Every Friday night has a story—and someone there to capture it.</h2>
+          </div>
+          <p>From the sideline to the stands, our photographers look for the moments that bring the whole community together.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="portrait portrait-asher">
+              <img src="images/photographers/asher-simon.jpg" alt="Asher Simon photographing a high school football game" loading="lazy">
+            </div>
+            <div class="team-meta">
+              <h3>Asher Simon</h3>
+              <p>Game-day photographer · Friday Nights</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <div class="portrait portrait-jordan">
+              <img src="images/photographers/jordan-reese.jpg" alt="Jordan Reese filming a story outdoors" loading="lazy">
+            </div>
+            <div class="team-meta">
+              <h3>Jordan Reese</h3>
+              <p>Field Photographer & Videographer · Photo and video</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <div class="portrait portrait-casey">
+              <img src="images/photographers/casey-morgan.webp" alt="Casey Morgan holding a camera" loading="lazy">
+            </div>
+            <div class="team-meta">
+              <h3>Casey Morgan</h3>
+              <p>Portrait photographer · Community Outreach</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <div class="portrait">
+              <div class="portrait-placeholder" aria-hidden="true"><span>RH</span></div>
+              <span class="portrait-note">Portrait coming soon</span>
+            </div>
+            <div class="team-meta">
+              <h3>Riley Hart</h3>
+              <p>SFX Detailer & Editor · New to the crew</p>
+            </div>
+          </article>
+        </div>
+        <p class="team-note">We coordinate with schools and teams and follow their guidance on student photo permissions before sharing images.</p>
+      </div>
+    </section>
+
+    <section class="contact-callout">
+      <div class="wrap">
+        <p class="eyebrow">Have a team or community story?</p>
+        <h2>We’d love to hear about it.</h2>
+        <p>Tell us about your next game, senior night, or neighborhood project.</p>
+        <a class="button" href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html#home"><span class="brand-mark">FST</span><span>FST Photography</span></a>
+      <small>© <span id="year"></span> FST Photography · Jacksonville, Florida</small>
+      <div class="footer-links">
+        <a href="index.html#work">Game-day stories</a>
+        <a href="founder.html">Meet the founder</a>
+        <a href="index.html#contact">Get in touch</a>
+        <a href="index.html#home">Home ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      document.body.classList.remove("locked");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      navLinks.classList.toggle("open", !isOpen);
+      document.body.classList.toggle("locked", !isOpen);
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) closeMenu();
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
